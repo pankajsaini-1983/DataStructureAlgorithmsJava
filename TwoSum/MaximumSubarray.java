@@ -1,18 +1,20 @@
-public class MaximumSubarray {
+public class MaximumSubArray {
+
     public int maxSubArray(int[] nums) {
         if (nums.length == 0) {
             return 0;
         }
-        
+        // int[] nums = {-2, 1, -3, 4, -1, 2, 1, -5, 4};    
         int currentSum = nums[0];
         int maxSum = nums[0];
         
         for (int i = 1; i < nums.length; i++) {
             // Decision: start new at nums[i] or extend current subarray?
             currentSum = Math.max(nums[i], currentSum + nums[i]);
-            
+            System.out.println("currentSum:"+currentSum+" nums[i]:"+nums[i]);
             // Update maximum sum if current sum is better
             maxSum = Math.max(maxSum, currentSum);
+            System.out.println("currentSum:"+currentSum+" maxSum:" + maxSum);
         }
         
         return maxSum;
@@ -46,6 +48,7 @@ public class MaximumSubarray {
                 start = tempStart;
                 end = i;
             }
+            System.out.println("---> currentSum:"+currentSum+" maxSum:"+maxSum+" start:"+start+" tempStart:"+tempStart +" end:"+end);
         }
         
         System.out.println("Maximum subarray: from index " + start + " to " + end);
@@ -57,18 +60,7 @@ public class MaximumSubarray {
         
         return maxSum;
     }
-    
-    // Example usage
-    public static void main(String[] args) {
-        MaximumSubarray solution = new MaximumSubarray();
-        int[] nums = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
-        
-        int maxSum = solution.maxSubArray(nums);
-        System.out.println("Maximum subarray sum: " + maxSum);
-        
-        System.out.println("\nWith indices:");
-        solution.maxSubArrayWithIndices(nums);
-        
+    public int maxSubArrayKadaneAlgo(int[] nums) {
         // Let's trace through the algorithm
         System.out.println("\nTracing Kadane's Algorithm:");
         int currentSum = nums[0];
@@ -95,6 +87,21 @@ public class MaximumSubarray {
                 System.out.print(" -> New maxSum = " + maxSumTrace);
             }
         }
+        return maxSumTrace;
+    }
+    
+    // Example usage
+    public static void main(String[] args) {
+        MaximumSubArray solution = new MaximumSubArray();
+        int[] nums = {-2, 1, -3, 4, -1, 2, 1, -5, 4};
+        
+        int maxSum = solution.maxSubArray(nums);
+        System.out.println("Maximum subarray sum: " + maxSum);
+        
+        System.out.println("\nWith indices:");
+        solution.maxSubArrayWithIndices(nums);
+        
+        int maxSumTrace = solution.maxSubArrayKadaneAlgo(nums);
         
         System.out.println("\n\nFinal maximum sum: " + maxSumTrace);
     }
