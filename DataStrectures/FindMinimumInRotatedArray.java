@@ -11,7 +11,7 @@ public class FindMinimumInRotatedArray {
         // Binary search for minimum
         while (left < right) {
             int mid = left + (right - left) / 2;
-            
+            System.out.println("--------------> "+left);
             if (nums[mid] > nums[right]) {
                 // Minimum is in right half
                 left = mid + 1;
@@ -93,3 +93,38 @@ public class FindMinimumInRotatedArray {
         System.out.println("Binary search finds this dip efficiently!");
     }
 }
+
+// int[] nums1 = { 4, 5, 6, 7, 0, 1, 2 }; // expected Result
+// int[] nums2 = { 0, 1, 2, 4, 5, 6, 7 }; // Not rotated
+// int[] nums3 = { 3, 4, 5, 1, 2 }; // Rotated
+// int m = 3;
+// for (int i = 0; i < nums2.length-m; i++) {
+// System.out.println("nums2[i]:"+nums2[i]);
+// int tmp = nums2[i];
+// nums2[i] = nums2[i+m];
+// nums2[i+m] = tmp;
+// System.out.println("swaped nums2[i]:"+nums2[i]);
+// }
+// for (int i = 0; i < nums2.length; i++) {
+// System.out.println("nums2[i]:"+nums2[i]);
+// }
+
+// int[] nums1 = { 4, 5, 6, 7, 0, 1, 2 }; // expected Result
+// int leftPos = 0, rightPos = nums1.length - 1, minVal = Integer.MAX_VALUE, maxVal = 0;
+// while (leftPos <= rightPos) {
+// if (minVal > nums1[leftPos]) {
+// minVal = nums1[leftPos];
+// }
+// if (minVal > nums1[rightPos]) {
+// minVal = nums1[rightPos];
+// }
+// if (maxVal < nums1[leftPos]) {
+// maxVal = nums1[leftPos];
+// }
+// if (maxVal < nums1[rightPos]) {
+// maxVal = nums1[rightPos];
+// }
+// leftPos++;
+// rightPos--;
+// }
+// System.out.println("minVal: " + minVal + " maxVal:" + maxVal);

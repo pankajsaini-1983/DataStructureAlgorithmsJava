@@ -58,9 +58,9 @@ public class RotateArray {
     }
 
     private int[] musicalChair(int[] nums, int step) {
-        for (int i = 0; (i + step) < nums.length ; i = i + step) {
-            int steplVal = nums[i+step];
-            nums[i+step] = nums[i];
+        for (int i = 0; (i + step) < nums.length; i = i + step) {
+            int steplVal = nums[i + step];
+            nums[i + step] = nums[i];
             nums[i] = steplVal;
         }
         return nums;
@@ -70,7 +70,7 @@ public class RotateArray {
     public static void main(String[] args) {
         RotateArray solution = new RotateArray();
 
-        int[] nums = { 1, 2, 3, 4, 5, 6, 7,8,9,10,11,12,13,14,15 };
+        int[] nums = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 };
         int k = 3;
 
         System.out.println("Original array: ");
@@ -78,7 +78,7 @@ public class RotateArray {
         int[] myNum = solution.musicalChair(nums, 4);
         System.out.println("MusicalChair array: ");
         printArray(myNum);
-        //System.exit(0);
+        // System.exit(0);
 
         // Make a copy for second method
         int[] numsCopy = nums.clone();

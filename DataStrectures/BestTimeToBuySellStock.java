@@ -29,7 +29,7 @@ public class BestTimeToBuySellStock {
     public static void main(String[] args) {
         // BestTimeToBuySellStock solution = new BestTimeToBuySellStock();
         // int[] prices = {7, 2, 5, 1, 2, 2,2,1};
-        int[] prices = {7, 2, 5, 1, 6, 4,10,7};
+        int[] prices = {7, 2, 5, 6, 4,10,7, 1};
         // int profit = solution.maxProfit(prices);
         
         // System.out.println("Maximum profit: $" + profit);
@@ -54,3 +54,16 @@ public class BestTimeToBuySellStock {
         }
     }
 }
+// int[] prices = { 7, 2, 5, 6, 4, 10, 7, 1, 7, 2, 5, 6, 4 };
+// int maxPrice = 0, minPrice = Integer.MAX_VALUE, maxProfit = 0, currentProfit = 0;
+// for (int i = 0; i < prices.length; i++) {
+// maxPrice = prices[i];
+// if (prices[i] < minPrice) {
+//     minPrice = prices[i];
+// }
+// currentProfit = prices[i] - minPrice;
+// if (currentProfit > maxProfit) {
+//     maxProfit = currentProfit;
+//     System.out.println("maxProfit: " + maxProfit + " minPrice: " + minPrice + " maxPrice:" + maxPrice);
+// }
+// }

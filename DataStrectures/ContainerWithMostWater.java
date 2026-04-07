@@ -63,7 +63,7 @@ public class ContainerWithMostWater {
     public static void main(String[] args) {
         ContainerWithMostWater solution = new ContainerWithMostWater();
         
-        int[] height = {1, 8, 6, 2, 5, 4, 8, 3, 7};
+        int[] height = { 1, 8, 6, 2, 5, 4, 8, 3, 7 };
         
         int maxArea = solution.maxArea(height);
         System.out.println("Maximum water container area: " + maxArea);
@@ -113,3 +113,32 @@ public class ContainerWithMostWater {
         System.out.println("\nFinal maximum area: " + maxAreaTrace);
     }
 }
+
+// int[] height = { 1, 8, 6, 2, 5, 4, 8, 3, 7 };
+// int leftPos = 0, rightPos = height.length, maxArea = 0;
+// while (leftPos < rightPos) {
+// int area = height[leftPos] * (rightPos - leftPos);
+// if (maxArea < area) {
+//     maxArea = area;
+//     System.out.println("Max Area is : " + maxArea + " leftPos:" + leftPos + "rightPos:" + (rightPos - 1));
+// }
+// leftPos++;
+// rightPos--;
+// }
+
+// int[] height = { 1, 8, 6, 2, 5, 4, 8, 3, 7 };
+// int leftPos = 0, rigthPos = height.length - 1, maxArea = 0;
+// while (leftPos < rigthPos) {
+// int minHeight = Math.min(height[leftPos], height[rigthPos]);
+// int area = minHeight * (rigthPos - leftPos);
+// if (maxArea < area) {
+// maxArea = area;
+// }
+// if (minHeight >= height[leftPos]) {
+// leftPos++;
+// } else {
+// rigthPos--;
+// }
+// System.out.println("maxArea:" + maxArea + " minHeight:" + minHeight + 
+//     "height[leftPos] : " + height[leftPos]);
+// }

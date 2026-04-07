@@ -61,3 +61,15 @@ public class ContainsDuplicate {
         }
     }
 }
+
+// int[] nums1 = {1, 2, 3, 4}; // Has duplicate
+// int[] nums2 = {1, 2, 3, 4}; // No duplicate
+// int[] nums3 = {}; // Empty array
+// HashSet<Integer> set = new HashSet<>();
+// for(int i=0;i<nums1.length;i++){
+// if(set.contains(nums1[i])){
+// System.out.println(nums1[i]+" Duplicate....");
+// }else{
+// set.add(nums1[i]);
+// }
+// }
